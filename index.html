@@ -1769,9 +1769,53 @@ select.form-control {
   transition-duration: 0.16s !important;
 }
 
+/* Floating Animated Bubbles (matching reference effect) */
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(var(--drift, 20px)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.particles-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  background: radial-gradient(circle, rgba(222, 201, 59, 0.9), rgba(222, 201, 59, 0));
+  animation: floatUp linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    animation: none !important;
+    display: none;
+  }
+}
+
 </style>
 </head>
 <body>
+  <!-- Floating Animated Bubbles -->
+  <div aria-hidden="true" class="particles-layer" id="particlesLayer"></div>
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -2760,6 +2804,31 @@ renderSignatureStrip();
 renderMenuGrid();
 renderCart();
 requestAnimationFrame(() => heroSection.classList.add("loaded"));
+
+// Floating Animated Bubbles
+(function initFloatingBubbles() {
+  const layer = document.getElementById("particlesLayer");
+  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const count = 26;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    p.className = "particle";
+    const size = (6 + Math.random() * 14).toFixed(1);
+    const left = (2 + Math.random() * 96).toFixed(1);
+    const duration = (9 + Math.random() * 10).toFixed(2);
+    const delay = (-Math.random() * 18).toFixed(2);
+    const drift = ((Math.random() - 0.5) * 60).toFixed(0) + "px";
+    p.style.width = `${size}px`;
+    p.style.height = `${size}px`;
+    p.style.left = `${left}%`;
+    p.style.animationDuration = `${duration}s`;
+    p.style.animationDelay = `${delay}s`;
+    p.style.setProperty("--drift", drift);
+    frag.appendChild(p);
+  }
+  layer.appendChild(frag);
+})();
 
 </script>
 </body>
