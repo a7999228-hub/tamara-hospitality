@@ -1766,23 +1766,69 @@ select.form-control {
   transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out) !important;
 }
 .btn, .menu-card, .gallery-item, .brand-logo-badge {
-  transition-duration: 0.16s !important;
+  transition-duration: 0.18s !important;
 }
 
-/* Floating Animated Bubbles (matching reference effect) */
+/* ==========================================================================
+   Tamara Signature Ambient & Hospitality Motion System
+   ========================================================================== */
 @keyframes floatUp {
   0% {
     opacity: 0;
-    transform: translateY(0) translateX(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(0.85) rotate(0deg);
   }
-  10% {
-    opacity: 0.8;
+  12% {
+    opacity: var(--p-opacity, 0.72);
   }
-  90% {
-    opacity: 0.6;
+  85% {
+    opacity: calc(var(--p-opacity, 0.72) * 0.75);
   }
   100% {
-    transform: translateY(-110vh) translateX(var(--drift, 20px)) scale(1.2);
+    transform: translate3d(var(--drift, 24px), -112vh, 0) scale(1.15) rotate(var(--spin, 45deg));
+    opacity: 0;
+  }
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -24px, 0) scale(1.08);
+  }
+}
+
+@keyframes gentleCrest {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 12px 32px rgba(30, 12, 9, 0.28), 0 0 0 0 rgba(222, 201, 59, 0);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(30, 12, 9, 0.34), 0 0 22px 2px rgba(222, 201, 59, 0.22);
+  }
+}
+
+@keyframes crestSheen {
+  0%, 72% {
+    transform: translateX(140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+}
+
+@keyframes waPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
     opacity: 0;
   }
 }
@@ -1795,18 +1841,112 @@ select.form-control {
   overflow: hidden;
 }
 
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  will-change: transform;
+  animation: orbDrift 20s ease-in-out infinite;
+}
+
+.ambient-orb--gold {
+  width: 380px;
+  height: 380px;
+  top: 10%;
+  right: -80px;
+  background: radial-gradient(circle, rgba(222, 201, 59, 0.14), rgba(222, 201, 59, 0) 70%);
+}
+
+.ambient-orb--mahogany {
+  width: 420px;
+  height: 420px;
+  bottom: 8%;
+  left: -100px;
+  background: radial-gradient(circle, rgba(122, 46, 36, 0.11), rgba(122, 46, 36, 0) 70%);
+  animation-duration: 24s;
+  animation-delay: -8s;
+}
+
 .particle {
   position: absolute;
-  bottom: -20px;
-  border-radius: 9999px;
+  bottom: -28px;
   will-change: transform, opacity;
-  background: radial-gradient(circle, rgba(222, 201, 59, 0.9), rgba(222, 201, 59, 0));
   animation: floatUp linear infinite;
 }
 
+.particle--bokeh {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(222, 201, 59, 0.85) 0%, rgba(222, 201, 59, 0.28) 55%, rgba(222, 201, 59, 0) 100%);
+}
+
+.particle--ring {
+  border-radius: 9999px;
+  border: 1.5px solid rgba(222, 201, 59, 0.42);
+  background: radial-gradient(circle, rgba(222, 201, 59, 0.08), transparent 70%);
+}
+
+.particle--sparkle {
+  background: rgba(222, 201, 59, 0.82);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
+
+.particle--steam {
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(251, 247, 238, 0.52), rgba(222, 201, 59, 0.14) 55%, transparent 100%);
+  filter: blur(1.5px);
+}
+
+.hero-brand-crest {
+  position: relative;
+  overflow: hidden;
+  animation: gentleCrest 6s ease-in-out infinite;
+}
+
+.hero-brand-crest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(222, 201, 59, 0.28), transparent);
+  animation: crestSheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(180%) skewX(-20deg);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(-220%) skewX(-20deg);
+}
+
+.whatsapp-fab::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: waPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .particle {
+  .particle, .ambient-orb, .hero-brand-crest, .hero-brand-crest::after, .whatsapp-fab::before {
     animation: none !important;
+  }
+  .particle {
     display: none;
   }
 }
@@ -1814,8 +1954,11 @@ select.form-control {
 </style>
 </head>
 <body>
-  <!-- Floating Animated Bubbles -->
-  <div aria-hidden="true" class="particles-layer" id="particlesLayer"></div>
+  <!-- Tamara Signature Ambient & Hospitality Motifs -->
+  <div aria-hidden="true" class="particles-layer" id="particlesLayer">
+    <span class="ambient-orb ambient-orb--gold"></span>
+    <span class="ambient-orb ambient-orb--mahogany"></span>
+  </div>
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -2805,26 +2948,40 @@ renderMenuGrid();
 renderCart();
 requestAnimationFrame(() => heroSection.classList.add("loaded"));
 
-// Floating Animated Bubbles
-(function initFloatingBubbles() {
+// Tamara Signature Hospitality Floating Motifs
+(function initHospitalityMotion() {
   const layer = document.getElementById("particlesLayer");
   if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const count = 26;
+
+  const motifs = [
+    { cls: "particle--bokeh", minS: 7, maxS: 14, op: 0.72, spin: 0 },
+    { cls: "particle--bokeh", minS: 5, maxS: 10, op: 0.65, spin: 0 },
+    { cls: "particle--ring", minS: 11, maxS: 19, op: 0.52, spin: 90 },
+    { cls: "particle--sparkle", minS: 8, maxS: 13, op: 0.78, spin: 120 },
+    { cls: "particle--steam", minS: 10, maxS: 16, op: 0.48, spin: 15 }
+  ];
+
+  const count = 24;
   const frag = document.createDocumentFragment();
   for (let i = 0; i < count; i++) {
+    const m = motifs[i % motifs.length];
     const p = document.createElement("span");
-    p.className = "particle";
-    const size = (6 + Math.random() * 14).toFixed(1);
-    const left = (2 + Math.random() * 96).toFixed(1);
-    const duration = (9 + Math.random() * 10).toFixed(2);
-    const delay = (-Math.random() * 18).toFixed(2);
-    const drift = ((Math.random() - 0.5) * 60).toFixed(0) + "px";
+    p.className = `particle ${m.cls}`;
+    const size = (m.minS + Math.random() * (m.maxS - m.minS)).toFixed(1);
+    const left = (3 + Math.random() * 94).toFixed(1);
+    const duration = (11 + Math.random() * 10).toFixed(2);
+    const delay = (-Math.random() * 20).toFixed(2);
+    const drift = ((Math.random() - 0.5) * 56).toFixed(0) + "px";
+    const spin = ((Math.random() - 0.5) * m.spin * 2).toFixed(0) + "deg";
+
     p.style.width = `${size}px`;
-    p.style.height = `${size}px`;
+    p.style.height = m.cls === "particle--steam" ? `${(size * 1.65).toFixed(1)}px` : `${size}px`;
     p.style.left = `${left}%`;
     p.style.animationDuration = `${duration}s`;
     p.style.animationDelay = `${delay}s`;
     p.style.setProperty("--drift", drift);
+    p.style.setProperty("--p-opacity", m.op);
+    p.style.setProperty("--spin", spin);
     frag.appendChild(p);
   }
   layer.appendChild(frag);
